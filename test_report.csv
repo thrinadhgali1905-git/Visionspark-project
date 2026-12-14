@@ -1,0 +1,10 @@
+Case,Input,Expected,Actual,Result
+T1,Original hours,Mean 3.375,3.375,PASS
+T2,Original hours,Population variance 1.859375,1.859375,PASS
+T3,Replace 6 with 25,Mean increases; median unchanged; variance increases,"[5.75, 3.25, 53.8125, 61.5, 7.335700375560605, 7.842193570679061]",PASS
+T4,Constant hours = 5,Undefined correlation,None,PASS
+T5,"[2,3], [4,5]",Dot = 23,23,PASS
+T6,"Rate 0.1, w=0",First weight 28/15,1.866666666666667,PASS
+T7-0.01,Rate 0.01,Loss nonincreasing and final below initial,0.3706574596058339,PASS
+T7-0.05,Rate 0.05,Loss nonincreasing and final below initial,2.2439640234168127e-10,PASS
+T7-0.1,Rate 0.1,Loss nonincreasing and final below initial,0.0,PASS

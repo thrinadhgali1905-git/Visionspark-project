@@ -1,0 +1,27 @@
+WEEK 02 - MANUAL CALCULATION STEPS
+Hours: [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 6.0]
+Marks: [45, 53, 51, 65, 70, 76, 82, 94]
+n = 8
+Mean = sum / n = 27.0 / 8 = 3.375
+Median = (3 + 3.5) / 2 = 3.25
+Deviations: [-1.875, -1.375, -0.875, -0.375, 0.125, 0.625, 1.125, 2.625]
+Squared deviations: [3.515625, 1.890625, 0.765625, 0.140625, 0.015625, 0.390625, 1.265625, 6.890625]
+Sum of squared deviations = 14.875
+Population variance = sum / 8 = 1.859375
+Sample variance = sum / 7 = 2.125
+Population SD = sqrt(population variance) = 1.3635890143294642
+Sample SD = sqrt(sample variance) = 1.4577379737113252
+Dot product = 2*4 + 3*5 = 23
+Marks mean = 67.0
+Centered paired products = [41.25, 19.25, 14.0, 0.75, 0.375, 5.625, 16.875, 70.875]
+Population covariance = sum of paired products / 8 = 21.125
+Pearson r = covariance / (population SD hours * population SD marks) = 0.9837559758422928
+Outlier: replace 6 with 25. Mean = 5.75, median = 3.25, population variance = 53.8125.
+25 daily hours is impossible; investigate rather than silently discard.
+Constant vector: eight 5s, SD = 0, correlation undefined.
+Gradient descent: x=[1,2,3], y=[2,4,6], w=0.
+Initial residual = [-2,-4,-6]; MSE = 56/3; gradient = -56/3.
+First update w = 0 - rate*(-56/3).
+Rate 0.01: first weight = 0.186666667; first loss = 15.344829630
+Rate 0.05: first weight = 0.933333333; first loss = 5.309629630
+Rate 0.1: first weight = 1.866666667; first loss = 0.082962963
