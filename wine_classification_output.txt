@@ -1,0 +1,21 @@
+Wine classification - 5-fold validation macro F1
+dummy validation macro F1: 0.191
+logistic validation macro F1: 0.993
+knn validation macro F1: 0.965
+svm validation macro F1: 0.986
+
+Selected model: logistic
+Held-out test accuracy: 0.972
+Held-out test macro F1: 0.971
+
+Classification report:
+              precision    recall  f1-score   support
+
+           0       1.00      1.00      1.00        12
+           1       0.93      1.00      0.97        14
+           2       1.00      0.90      0.95        10
+
+    accuracy                           0.97        36
+   macro avg       0.98      0.97      0.97        36
+weighted avg       0.97      0.97      0.97        36
+

@@ -1,0 +1,9 @@
+Synthetic regression - 5-fold validation MAE
+dummy_mean validation MAE: 27.705
+linear validation MAE: 5.352
+polynomial_degree_2 validation MAE: 0.992
+
+Selected model: polynomial_degree_2
+Held-out test MAE: 0.954
+First five actual values: [24.36 26.69  2.   31.69 14.08]
+First five predictions: [24.1  26.27  5.   32.53 13.27]
