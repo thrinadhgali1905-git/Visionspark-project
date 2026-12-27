@@ -1,0 +1,14 @@
+Expense analysis completed.
+Original records: 18
+Cleaned records: 18
+Total expenses: Rs. 14,678.00
+
+Category-wise totals:
+     category  total_expense
+         Food         3880.0
+    Education         3649.0
+    Utilities         2249.0
+    Transport         1880.0
+     Shopping         1350.0
+       Health         1320.0
+Uncategorized          350.0

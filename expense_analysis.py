@@ -1,5 +1,5 @@
 """
-Expense Data Cleaning & Exploratory Analysis
+Expense Data Cleaning & Exploratory Data Analysis
 Run: python expense_analysis.py
 Dependencies: pandas, numpy, matplotlib
 """
@@ -8,75 +8,84 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-DATA_FILE = Path(__file__).with_name("expenses.csv")
-OUTPUT_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).resolve().parent
+INPUT_FILE = BASE_DIR / "expenses.csv"
+CLEAN_FILE = BASE_DIR / "clean.csv"
+SUMMARY_FILE = BASE_DIR / "category_totals.csv"
+CHART_FILE = BASE_DIR / "category_expenses.png"
 
-def clean_expenses(data: pd.DataFrame) -> pd.DataFrame:
-    """Return a cleaned copy; original input DataFrame is not modified."""
-    required = {"expense_id", "date", "category", "amount", "payment_method", "description"}
-    missing_columns = required - set(data.columns)
-    if missing_columns:
-        raise ValueError(f"Missing required columns: {sorted(missing_columns)}")
+def clean_expenses(df: pd.DataFrame) -> pd.DataFrame:
+    """Clean expense records with transparent, reproducible rules."""
+    data = df.copy()
+    data.columns = data.columns.str.strip().str.lower()
 
-    cleaned = data.copy()
-    cleaned = cleaned.drop_duplicates()  # remove fully repeated records
-    cleaned["amount"] = pd.to_numeric(cleaned["amount"], errors="coerce")
-    cleaned["date"] = pd.to_datetime(cleaned["date"], errors="coerce")
+    # Standardize text fields
+    for col in ["category", "description", "payment_method"]:
+        data[col] = data[col].astype("string").str.strip()
 
-    # Invalid negative expenses are excluded; zero is a valid boundary value.
-    cleaned = cleaned[cleaned["amount"].isna() | (cleaned["amount"] >= 0)].copy()
+    data["category"] = data["category"].str.title()
+    data["payment_method"] = data["payment_method"].str.upper()
+    data["date"] = pd.to_datetime(data["date"], errors="coerce")
+    data["amount"] = pd.to_numeric(data["amount"], errors="coerce")
 
-    # Keep the first occurrence of each ID to resolve repeated identifiers.
-    cleaned = cleaned.drop_duplicates(subset="expense_id", keep="first")
+    # Remove exact duplicate records
+    data = data.drop_duplicates()
 
-    if cleaned["amount"].notna().any():
-        cleaned["amount"] = cleaned["amount"].fillna(cleaned["amount"].median())
-    else:
-        cleaned["amount"] = cleaned["amount"].fillna(0)
+    # Fill missing category/payment method with explicit labels.
+    data["category"] = data["category"].fillna("Uncategorized")
+    data["payment_method"] = data["payment_method"].fillna("Unknown")
 
-    cleaned["category"] = cleaned["category"].fillna("Unknown").astype(str).str.strip()
-    cleaned.loc[cleaned["category"].eq(""), "category"] = "Unknown"
-    cleaned["payment_method"] = cleaned["payment_method"].fillna("Unknown")
-    cleaned["description"] = cleaned["description"].fillna("No description")
+    # Missing or invalid amounts cannot be included in totals; fill with median.
+    # If every amount is missing, use 0 as a safe fallback.
+    median_amount = data["amount"].median()
+    if pd.isna(median_amount):
+        median_amount = 0.0
+    data["amount"] = data["amount"].fillna(median_amount)
 
-    if cleaned["date"].notna().any():
-        most_common_date = cleaned["date"].mode().iloc[0]
-        cleaned["date"] = cleaned["date"].fillna(most_common_date)
-    else:
-        cleaned["date"] = cleaned["date"].fillna(pd.Timestamp("2000-01-01"))
+    # Missing/invalid dates are marked with NaT; retain row but flag it in README notes.
+    # Negative values are invalid for an expense record; replace with NaN then median.
+    data.loc[data["amount"] < 0, "amount"] = np.nan
+    data["amount"] = data["amount"].fillna(data["amount"].median() if data["amount"].notna().any() else 0.0)
 
-    cleaned["amount"] = cleaned["amount"].astype(float)
-    cleaned["date"] = cleaned["date"].dt.strftime("%Y-%m-%d")
-    return cleaned.reset_index(drop=True)
+    return data.sort_values("date", na_position="last").reset_index(drop=True)
 
-def create_analysis(cleaned: pd.DataFrame, output_dir: Path = OUTPUT_DIR) -> pd.DataFrame:
-    totals = (cleaned.groupby("category", as_index=False)["amount"]
-              .sum().sort_values("amount", ascending=False))
-    totals.to_csv(output_dir / "category_totals.csv", index=False)
+def analyze_expenses(clean_df: pd.DataFrame):
+    category_totals = (
+        clean_df.groupby("category", dropna=False)["amount"]
+        .sum()
+        .sort_values(ascending=False)
+        .rename("total_expense")
+        .reset_index()
+    )
+    return category_totals
 
+def create_chart(category_totals: pd.DataFrame, output_path: Path):
     plt.figure(figsize=(9, 5))
-    plt.bar(totals["category"], totals["amount"])
-    plt.title("Total Expenses by Category")
+    plt.bar(category_totals["category"], category_totals["total_expense"])
+    plt.title("Category-wise Expense Totals")
     plt.xlabel("Expense Category")
-    plt.ylabel("Total Amount (₹)")
+    plt.ylabel("Total Expense (INR)")
     plt.xticks(rotation=30, ha="right")
+    plt.grid(axis="y", linestyle="--", alpha=0.35)
     plt.tight_layout()
-    plt.savefig(output_dir / "category_expenses.png", dpi=150)
+    plt.savefig(output_path, dpi=160)
     plt.close()
-    return totals
 
 def main():
-    if not DATA_FILE.exists():
-        raise FileNotFoundError(f"Dataset not found: {DATA_FILE}")
-    original = pd.read_csv(DATA_FILE)
-    cleaned = clean_expenses(original)
-    cleaned.to_csv(OUTPUT_DIR / "clean.csv", index=False)
-    totals = create_analysis(cleaned)
-    print("Original records:", len(original))
-    print("Cleaned records:", len(cleaned))
-    print("\nCategory-wise totals:")
+    raw_df = pd.read_csv(INPUT_FILE)
+    clean_df = clean_expenses(raw_df)
+    totals = analyze_expenses(clean_df)
+
+    clean_df.to_csv(CLEAN_FILE, index=False, date_format="%Y-%m-%d")
+    totals.to_csv(SUMMARY_FILE, index=False)
+    create_chart(totals, CHART_FILE)
+
+    print("Expense analysis completed.")
+    print(f"Original records: {len(raw_df)}")
+    print(f"Cleaned records:  {len(clean_df)}")
+    print(f"Total expenses:   Rs. {clean_df['amount'].sum():,.2f}")
+    print("\\nCategory-wise totals:")
     print(totals.to_string(index=False))
-    print("\nCreated clean.csv, category_totals.csv and category_expenses.png")
 
 if __name__ == "__main__":
     main()

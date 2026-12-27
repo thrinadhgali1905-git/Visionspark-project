@@ -1,14 +1,19 @@
-expense_id,date,category,amount,payment_method,description
-E001,2026-01-02,Food,250.0,UPI,Lunch
-E002,2026-01-03,Transport,120.0,Cash,Bus fare
-E003,2026-01-04,Shopping,899.0,Card,Headphones
-E004,2026-01-05,Food,180.0,UPI,Breakfast
-E005,2026-01-06,Bills,1500.0,Bank Transfer,Electricity
-E006,2026-01-07,Transport,80.0,Cash,Auto
-E007,2026-01-08,Food,275.0,UPI,Dinner - amount missing
-E008,2026-01-09,Unknown,450.0,Card,Category missing
-E009,2026-01-02,Shopping,1200.0,Card,Date missing
-E010,2026-01-11,Bills,650.0,Unknown,Payment method missing
-E011,2026-01-12,Health,300.0,UPI,Medicine
-E012,2026-01-13,Food,0.0,Cash,Zero-value boundary record
-E014,2026-01-17,Entertainment,220.0,Cash,Movie
+date,category,description,amount,payment_method
+2026-11-01,Food,Groceries,1250.0,UPI
+2026-11-02,Transport,Bus pass,600.0,CASH
+2026-11-03,Utilities,Electricity bill,1450.0,UPI
+2026-11-04,Food,Restaurant,780.0,CARD
+2026-11-05,Education,Python course,2999.0,CARD
+2026-11-06,Transport,Auto fare,180.0,CASH
+2026-11-07,Shopping,Notebook,250.0,UPI
+2026-11-08,Food,Groceries,950.0,UPI
+2026-11-09,Health,Medicines,420.0,CASH
+2026-11-10,Utilities,Internet,799.0,UPI
+2026-11-11,Food,Restaurant,780.0,CARD
+2026-11-12,Shopping,Shoes,780.0,CARD
+2026-11-13,Uncategorized,Metro card,350.0,UPI
+2026-11-14,Education,Books,650.0,Unknown
+2026-11-15,Food,Snacks,120.0,CASH
+2026-11-16,Health,Doctor visit,900.0,UPI
+2026-11-17,Shopping,Water bottle,320.0,CARD
+2026-11-18,Transport,Fuel,1100.0,UPI

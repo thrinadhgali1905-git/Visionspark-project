@@ -1,27 +1,53 @@
-WEEK 02 - MANUAL CALCULATION STEPS
-Hours: [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 6.0]
-Marks: [45, 53, 51, 65, 70, 76, 82, 94]
-n = 8
-Mean = sum / n = 27.0 / 8 = 3.375
-Median = (3 + 3.5) / 2 = 3.25
-Deviations: [-1.875, -1.375, -0.875, -0.375, 0.125, 0.625, 1.125, 2.625]
-Squared deviations: [3.515625, 1.890625, 0.765625, 0.140625, 0.015625, 0.390625, 1.265625, 6.890625]
-Sum of squared deviations = 14.875
-Population variance = sum / 8 = 1.859375
-Sample variance = sum / 7 = 2.125
-Population SD = sqrt(population variance) = 1.3635890143294642
-Sample SD = sqrt(sample variance) = 1.4577379737113252
-Dot product = 2*4 + 3*5 = 23
-Marks mean = 67.0
-Centered paired products = [41.25, 19.25, 14.0, 0.75, 0.375, 5.625, 16.875, 70.875]
-Population covariance = sum of paired products / 8 = 21.125
-Pearson r = covariance / (population SD hours * population SD marks) = 0.9837559758422928
-Outlier: replace 6 with 25. Mean = 5.75, median = 3.25, population variance = 53.8125.
-25 daily hours is impossible; investigate rather than silently discard.
-Constant vector: eight 5s, SD = 0, correlation undefined.
-Gradient descent: x=[1,2,3], y=[2,4,6], w=0.
-Initial residual = [-2,-4,-6]; MSE = 56/3; gradient = -56/3.
-First update w = 0 - rate*(-56/3).
-Rate 0.01: first weight = 0.186666667; first loss = 15.344829630
-Rate 0.05: first weight = 0.933333333; first loss = 5.309629630
-Rate 0.1: first weight = 1.866666667; first loss = 0.082962963
+WEEK 02 - CALCULATION STEPS
+
+A) Eight paired sample (independent task)
+Study hours = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Quiz marks  = [42, 48, 55, 62, 68, 74, 81, 88]
+
+For study hours:
+n = 8, sum(x) = 22.5
+Mean = sum(x)/n = 22.5/8 = 2.8125
+Sorted middle values are 2.5 and 3.0
+Median = (2.5 + 3.0)/2 = 2.75
+Sum of squared deviations from mean = 12.46875
+Population variance = 12.46875/8 = 1.55859375
+Sample variance = 12.46875/7 = 1.78125
+Population SD = sqrt(1.55859375) = 1.2484 (approx.)
+Sample SD = sqrt(1.78125) = 1.3346 (approx.)
+
+Small-vector dot product:
+[1,2,3] dot [4,5,6] = 1*4 + 2*5 + 3*6 = 32
+
+Paired data:
+Dot product = sum(study_hours[i] * quiz_marks[i]) = 1606
+Population covariance = mean((x-mean(x))*(y-mean(y))) = 18.640625
+Sample covariance = population covariance * 8/7 = 21.303571... 
+Pearson correlation = covariance / (SD(x)*SD(y)) = 0.9950 (approx.)
+
+B) Outlier test
+Change last study-hour value from 5.0 to 25.0.
+Original mean = 2.8125; new mean = 5.3125.
+Original median = 2.75; new median = 2.75.
+Original population variance = 1.5586; new population variance = 56.2461.
+The extreme value strongly affects mean and variance, while median remains unchanged.
+
+C) Constant vector
+[5,5,5,5,5,5,5,5] has mean 5 and variance/standard deviation 0.
+Pearson correlation with a constant vector is undefined because the denominator
+contains a zero standard deviation. The implementation reports None instead of
+returning a misleading numeric correlation.
+
+D) Sheet 3 gradient descent example
+L(w)=w^2, so gradient dL/dw=2w.
+Update: w_new = w_old - 0.1*(2*w_old) = 0.8*w_old.
+Starting w=3.0, the five updates are:
+step 0: w=2.4, loss=5.76
+step 1: w=1.92, loss=3.686
+step 2: w=1.536, loss=2.36
+step 3: w=1.229, loss=1.511
+step 4: w=0.983, loss=0.966
+Loss decreases because this learning rate moves the parameter toward zero.
+
+Variance convention:
+Population variance uses ddof=0 (divide by N).
+Sample variance uses ddof=1 (divide by N-1).

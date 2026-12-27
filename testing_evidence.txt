@@ -1,0 +1,9 @@
+test_all_amounts_missing (test_expense_analysis.ExpenseCleaningTests.test_all_amounts_missing) ... ok
+test_empty_dataset (test_expense_analysis.ExpenseCleaningTests.test_empty_dataset) ... ok
+test_negative_amount (test_expense_analysis.ExpenseCleaningTests.test_negative_amount) ... ok
+test_normal_case (test_expense_analysis.ExpenseCleaningTests.test_normal_case) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.039s
+
+OK

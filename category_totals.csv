@@ -1,8 +1,8 @@
-category,amount
-Bills,2150.0
-Shopping,2099.0
-Food,705.0
-Unknown,450.0
-Health,300.0
-Entertainment,220.0
-Transport,200.0
+category,total_expense
+Food,3880.0
+Education,3649.0
+Utilities,2249.0
+Transport,1880.0
+Shopping,1350.0
+Health,1320.0
+Uncategorized,350.0

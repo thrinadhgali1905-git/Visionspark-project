@@ -1,0 +1,64 @@
+WEEK 02 - STUDY-TIME STATISTICS
+================================
+
+Input data (8 paired observations)
+Study hours: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+Quiz marks : [42.0, 48.0, 55.0, 62.0, 68.0, 74.0, 81.0, 88.0]
+
+STUDY-HOUR DESCRIPTIVE STATISTICS
+Mean: 2.8125
+Median: 2.7500
+Population variance (ddof=0): 1.5586
+Sample variance (ddof=1): 1.7812
+Population standard deviation: 1.2484
+Sample standard deviation: 1.3346
+
+DOT PRODUCT
+[1, 2, 3] dot [4, 5, 6] = 32
+Study-hours dot quiz-marks = 1606.0000
+
+PAIRED-DATA RELATIONSHIP
+Population covariance: 18.6406
+Sample covariance: 21.3036
+Pearson correlation: 0.9950
+
+OUTLIER TEST (last study-hour value changed from 5.0 to 25.0)
+Original mean: 2.8125 | Outlier mean: 5.3125
+Original median: 2.7500 | Outlier median: 2.7500
+Original population variance: 1.5586 | Outlier population variance: 56.2461
+Original population std: 1.2484 | Outlier population std: 7.4997
+
+CONSTANT VECTOR TEST
+Vector: [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0]
+Standard deviation: 0.0000
+Correlation with quiz marks: undefined (division by zero because one vector has zero spread).
+
+GRADIENT DESCENT (standardized x and y; 200 iterations)
+Learning rate 0.01: final loss = 0.01028679
+Learning rate 0.1 : final loss = 0.00998054
+Final parameters for 0.01: w=0.977497, b=0.000000
+Final parameters for 0.1 : w=0.994997, b=-0.000000
+
+OBSERVATIONS
+1. The paired sample has a positive Pearson correlation, indicating that study hours and quiz marks move together in this synthetic dataset. Correlation alone does not prove causation.
+2. Replacing 5.0 with 25.0 increases the mean and variance substantially, while the median changes less. This demonstrates the sensitivity of mean and variance to an extreme value.
+3. A constant vector has zero standard deviation. Pearson correlation is undefined because its denominator contains the product of standard deviations.
+4. With standardized inputs, both tested learning rates reduce loss; compare the plotted curves to see which converges faster for this example.
+
+VARIANCE CONVENTION
+Population variance uses ddof=0 (divide by N).
+Sample variance uses ddof=1 (divide by N-1).
+
+
+SHEET 3 WALKTHROUGH
+===================
+Mean: 4.0 Variance: 2.6666666666666665
+Dot: 23
+Correlation: 1.0
+0 2.4 5.76
+1 1.92 3.686
+2 1.536 2.359
+3 1.229 1.51
+4 0.983 0.966
+
+See lesson.py for the exact supplied code and outputs/lesson_output.txt for captured output.
